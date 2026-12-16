@@ -1,12 +1,17 @@
 const http = require("http");
 
-const server = http.createServer((req, res) => {
-  res.write("Hello, Welcome to Node.js!");
-  res.json("{message: my Api is connect}");
-  res.end();
-});
+function createServer() {
+  return http.createServer((req, res) => {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ message: "My API is connected" }));
+  });
+}
 
-server.listen(3000, () => {
-  console.log("Server is running on port 3000");
-});
-console.log("Hello World");
+if (require.main === module) {
+  const server = createServer();
+  server.listen(3000, () => {
+    console.log("Server is running on port 3000");
+  });
+}
+
+module.exports = createServer;
