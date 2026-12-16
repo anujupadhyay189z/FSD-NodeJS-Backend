@@ -6,6 +6,15 @@ const http = require("http");
 
 function createServer() {
   return http.createServer((req, res) => {
+    if (req.method !== "GET") {
+      res.writeHead(405, {
+        Allow: "GET",
+        "Content-Type": "application/json",
+      });
+      res.end(JSON.stringify({ error: "Method Not Allowed" }));
+      return;
+    }
+
     const pathname = new URL(req.url, "http://localhost").pathname;
 
     if (pathname !== "/") {
