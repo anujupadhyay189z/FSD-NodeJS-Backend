@@ -6,6 +6,14 @@ const http = require("http");
 
 function createServer() {
   return http.createServer((req, res) => {
+    const pathname = new URL(req.url, "http://localhost").pathname;
+
+    if (pathname !== "/") {
+      res.writeHead(404, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "Not Found" }));
+      return;
+    }
+
     res.writeHead(200, { "Content-Type": "application/json" });
 
     const data = {
