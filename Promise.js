@@ -1,16 +1,13 @@
-Promise
-
-const prommise =new Promise ((resolve, reject) =>
-{
-    setTimeout(() => {
-        reject("data not found something went wrong");
-    }, 2000);
+const promise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    reject(new Error("Data not found: something went wrong"));
+  }, 2000);
 });
 
-Promise
-.then((result) =>{
+promise
+  .then((result) => {
     console.log(result);
-})
-.catch((error)=>{
-    console.log(error);
-});
+  })
+  .catch((error) => {
+    console.error(error.message);
+  });
